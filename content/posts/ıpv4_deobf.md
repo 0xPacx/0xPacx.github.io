@@ -6,7 +6,6 @@ author: Pacx
 tags:
   - obfuscation
 ---
-## IPv4/v6 DeObfuscation
 
 Bu yazıda, dışarıdan bakıldığında son derece sıradan görünen bir ağ yapılandırma fonksiyonunun, nasıl bir shellcode decoder'a dönüştürüldüğünü inceleyeceğiz. Amacımız, saldıran tarafın zihniyetini anlayarak savunma sistemlerimizi bu tür "normal görünen anormallikleri" yakalayacak şekilde kurgulamak.
 

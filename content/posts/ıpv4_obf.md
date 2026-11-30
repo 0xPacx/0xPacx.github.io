@@ -6,7 +6,6 @@ author: Pacx
 tags:
   - obfuscation
 ---
-## IPv4/IPv6 Obfuscation
 
 Siber güvenlik dünyasında bir veriyi saklamak istediğimizde önümüzde genellikle iki temel yol olur: Ya veriyi doğrudan şifreleriz (AES, RC4 veya XOR gibi) ya da onu karmaşıklaştırırız (obfuscation).
 

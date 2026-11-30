@@ -1,3 +1,141 @@
+/* === THEME PALETTES === */
+:root,
+[data-theme="dark"] {
+  --accent: #ff4d4d;
+  --accent-rgb: 255, 77, 77;
+}
+
+[data-theme="light"] {
+  --accent: #d9383a;
+  --accent-rgb: 217, 56, 58;
+}
+
+[data-theme="monokai"] {
+  --theme: #272822;
+  --entry: #32332c;
+  --primary: #f8f8f2;
+  --secondary: #a6e22e;
+  --tertiary: #49483e;
+  --content: #f8f8f2;
+  --code-bg: #1e1f1c;
+  --border: #49483e;
+  --accent: #a6e22e;
+  --accent-rgb: 166, 226, 46;
+}
+
+[data-theme="dracula"] {
+  --theme: #282a36;
+  --entry: #343746;
+  --primary: #f8f8f2;
+  --secondary: #bd93f9;
+  --tertiary: #44475a;
+  --content: #f8f8f2;
+  --code-bg: #21222c;
+  --border: #44475a;
+  --accent: #bd93f9;
+  --accent-rgb: 189, 147, 249;
+}
+
+[data-theme="gruvbox"] {
+  --theme: #282828;
+  --entry: #32302f;
+  --primary: #ebdbb2;
+  --secondary: #fe8019;
+  --tertiary: #504945;
+  --content: #ebdbb2;
+  --code-bg: #1d2021;
+  --border: #504945;
+  --accent: #fe8019;
+  --accent-rgb: 254, 128, 25;
+}
+
+/* Hide Default Icon */
+#theme-toggle {
+  display: none !important;
+}
+
+.theme-dropdown {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  margin: auto 4px auto 10px;
+}
+
+
+
+
+.theme-btn {
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1 !important;
+  height: auto !important;
+  color: var(--primary);
+  background: transparent;
+  border: none;
+  padding: 0;
+  outline: none !important;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.theme-btn:hover {
+  color: var(--accent);
+}
+
+.theme-menu {
+  display: none;
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 115px;
+  background: var(--entry);
+  border: 1px solid rgba(var(--accent-rgb), 0.45);
+  border-radius: 6px;
+  padding: 4px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  z-index: 999;
+}
+
+.theme-dropdown.open .theme-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.logo-switches .theme-menu button {
+  font-family: 'JetBrains Mono', 'Courier New', monospace;
+  font-size: 0.8rem;
+  line-height: 1.4 !important;
+  height: auto !important;
+  width: 100%;
+  text-align: left;
+  color: var(--primary);
+  background: transparent;
+  border: none;
+  border-radius: 4px;
+  padding: 6px 10px !important;
+  margin: 0 !important;
+  outline: none !important;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.logo-switches .theme-menu button:hover {
+  background: rgba(var(--accent-rgb), 0.15);
+  color: var(--accent);
+}
+
+.logo-switches .theme-menu button.active {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+
+
+
+/* === HERO & AVATAR === */
 .hero-avatar-wrap {
   position: relative;
   width: fit-content;
@@ -8,6 +146,7 @@
   display: block;
   width: 140px;
   border-radius: 50%;
+  border: 2px solid rgba(var(--accent-rgb), 0.35);
 }
 
 .hero-avatar-wrap::after {
@@ -17,8 +156,8 @@
   border-radius: 50%;
   background: repeating-linear-gradient(
     0deg,
-    rgba(255, 77, 77, 0.08) 0px,
-    rgba(255, 77, 77, 0.08) 1px,
+    rgba(var(--accent-rgb), 0.09) 0px,
+    rgba(var(--accent-rgb), 0.09) 1px,
     transparent 1px,
     transparent 3px
   );
@@ -32,15 +171,16 @@
 }
 
 .hero-quote {
-  font-family: 'Courier New', monospace;
+  font-family: 'JetBrains Mono', 'Courier New', monospace;
   font-size: 0.95rem;
-  color: #ff4d4d;
+  color: var(--accent);
   opacity: 0;
   white-space: nowrap;
   overflow: hidden;
-  border-right: 2px solid #ff4d4d;
+  border-right: 2px solid var(--accent);
   margin: 1.2rem auto 0.4rem;
   width: 0;
+  max-width: fit-content;
   animation:
     typewriter 2.4s steps(40, end) 0.6s forwards,
     blink 0.8s step-end infinite,
@@ -64,40 +204,112 @@
   margin-top: 0.8rem;
 }
 
-
-
 .first-entry.home-info {
-    align-items: center;
-    text-align: center;
-}
-.first-entry.home-info .entry-header {
-    text-align: center;
-}
-.first-entry.home-info .social-icons {
-    justify-content: center;
+  align-items: center;
+  text-align: center;
 }
 
-:root {
-    --accent: #ff4d4d;
+.first-entry.home-info .entry-header {
+  text-align: center;
+}
+
+.first-entry.home-info .social-icons {
+  justify-content: center;
 }
 
 .first-entry.home-info::after {
-    content: "Recent Posts";
-    display: block;
-    width: 100%;
-    text-align: left;
-    font-size: 22px;
-    font-weight: 700;
-    margin-top: 60px;
-    padding-bottom: 10px;
-    border-bottom: 1px solid var(--accent); 
-    color: var(--primary);
+  content: "Recent Posts";
+  display: block;
+  width: 100%;
+  text-align: left;
+  font-size: 22px;
+  font-weight: 700;
+  margin-top: 60px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--accent);
+  color: var(--primary);
 }
 
+/* === POST CARDS === */
 .post-entry {
-    border: 1px solid var(--accent);
+  border: 1px solid rgba(var(--accent-rgb), 0.35);
+  border-radius: 8px;
+  padding: 20px 22px;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.post-meta span {
-    display: inline-block;
+.post-entry:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+}
+
+.post-entry .entry-header h2 {
+  display: block !important;
+  font-size: 1.25rem;
+}
+
+.post-entry .entry-header h2::before {
+  content: ">_ ";
+  font-family: 'JetBrains Mono', 'Courier New', monospace;
+  font-size: 1rem;
+  color: var(--accent);
+  opacity: 0.65;
+  transition: opacity 0.2s ease;
+}
+
+.post-entry:hover .entry-header h2::before {
+  opacity: 1;
+}
+
+.post-entry .entry-content {
+  margin: 10px 0 14px;
+  line-height: 1.6;
+}
+
+.post-entry .entry-footer {
+  padding-top: 10px;
+  border-top: 1px dashed rgba(var(--accent-rgb), 0.25);
+  font-family: 'JetBrains Mono', 'Courier New', monospace;
+  font-size: 0.78rem;
+  color: var(--secondary);
+}
+
+/* Meta information side by side on the home page */
+.post-entry .post-meta span {
+  display: inline;
+}
+
+/* When you enter the text, the metadata appears one below the other. */
+.post-single .post-meta {
+  font-size: 0;
+  line-height: 1.75;
+  font-family: 'JetBrains Mono', 'Courier New', monospace;
+}
+
+.post-single .post-meta > span {
+  display: block;
+  font-size: 0.82rem;
+}
+
+.post-single .post-meta .meta-sep,
+.post-single .post-meta .pinned-badge {
+  display: none !important;
+}
+
+.post-single .post-meta .i18n_list {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  margin: 2px 0 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Fixed text tag */
+.pinned-badge {
+  color: var(--accent);
+  font-weight: 700;
+  letter-spacing: 0.5px;
 }

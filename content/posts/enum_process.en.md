@@ -6,7 +6,7 @@ author: Pacx
 title: Process Enumeration-2
 draft:
 ---
-## Process Enumeration
+
 ### Finding the Target's PID Value (EnumProcesses)
 When developing malware, we often need a legitimate running process (e.g., notepad.exe or explorer.exe) on the system to execute techniques like hiding or running our payload. We need to speak Windows' language and find the PID (Process ID) value of that process.
 

@@ -6,7 +6,6 @@ date: 2026-10-27
 draft:
 author: Pacx
 ---
-## Introduction
 
 When developing with C or C++ on Windows systems, we generally use `GetProcAddress` to call a function inside a DLL. The process is fundamentally simple: the DLL is loaded into memory with `LoadLibrary`, and then the DLL's handle value and the name of the searched function are passed to `GetProcAddress`. But how exactly does this process work in the background? How does the operating system find the string value we provided inside a massive memory block and return its address to us? In this post, instead of using standard Windows APIs, we are writing our own `GetProcAddress` function by parsing the memory structure of a PE file.
 

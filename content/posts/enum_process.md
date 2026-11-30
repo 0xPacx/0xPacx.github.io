@@ -6,7 +6,7 @@ author: Pacx
 tags:
   - Enumeration
 ---
-## Process Enumeration 
+
 ### Hedefin PID Değerini Bulmak (EnumProcesses)
 
 Zararlı yazılım geliştirirken payload'umuzu saklamak veya çalıştırmak gibi teknikleri uygulayabilmek için genellikle sistemde çalışan meşru bir process'e (örneğin `notepad.exe` veya `explorer.exe`) ihtiyaç duyarız. Windows'un dilinden konuşup o process'in PID (Process ID) değerini bulmamız gerekir.

@@ -6,7 +6,6 @@ date: 2026-10-27
 draft:
 author: Pacx
 ---
-## Giriş
 
 Windows sistemlerinde C veya C++ ile geliştirme yaparken, bir DLL içindeki fonksiyonu çağırmak için genellikle `GetProcAddress` kullanırız. Süreç temelde basittir: `LoadLibrary` ile DLL belleğe alınır, ardından `GetProcAddress`'e DLL'in handle değeri ve aranan fonksiyonun adı verilir. Peki bu işlem arka planda tam olarak nasıl işliyor? İşletim sistemi, verdiğimiz string değerini büyük bir bellek bloğu içinde nasıl bulup bize adresini dönüyor? Bu yazıda, standart Windows API'lerini kullanmak yerine bir PE dosyasının bellek yapısını çözümleyerek kendi `GetProcAddress` fonksiyonumuzu yazıyoruz.
 

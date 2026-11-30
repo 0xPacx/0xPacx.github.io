@@ -6,7 +6,7 @@ author: Pacx
 tags:
   - enumeration
 ---
-## Process Enumeration 
+
 ### Hedefin PID Değerini Bulmak (NtQuerySystemInformation) 
 
 Zararlı yazılım geliştirirken (malware dev), payload'umuzu bellekte saklamak veya **Birçok** Execute tekniklerini stabil bir şekilde çalıştırabilmek için genellikle sistemde zaten var olan meşru bir process'e (örneğin `notepad.exe`, `explorer.exe` veya `svchost.exe`) ihtiyaç duyarız.

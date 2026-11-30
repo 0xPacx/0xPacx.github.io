@@ -1,5 +1,9 @@
 {{- $scratch := newScratch }}
 
+{{- if .Params.pinned -}}
+    {{- $scratch.Add "meta" (slice "<span class='pinned-badge'>[PINNED]</span>") }}
+{{- end -}}
+
 {{- if not .Date.IsZero -}}
     {{- $scratch.Add "meta" (slice (printf "<span title='%s'>%s</span>" (.Date) (.Date | time.Format (default ":date_long" site.Params.DateFormat)))) }}
 {{- end }}
@@ -18,8 +22,6 @@
     {{- end }}
 {{- end }}
 
-{{/* Combine all meta information into a single string with separators and render it as HTML.*/}}
-
 {{- with ($scratch.Get "meta") }}
-    {{- delimit . "<br>" | safeHTML -}}
+    {{- delimit . "<span class='meta-sep'> // </span>" | safeHTML -}}
 {{- end -}}

@@ -1,24 +1,74 @@
 <div style="text-align:center; margin-top: 8px; font-size: 0.85rem;">
-  <a href="mailto:seninmailin@example.com" style="color: var(--secondary);">gusto-stuck-cavity@duck.com</a>
+  <a href="mailto:gusto-stuck-cavity@duck.com" style="color: var(--secondary);">gusto-stuck-cavity@duck.com</a>
 </div>
 
-<!-- Toggle button for document.designMode -->
-<button id="magicEditBtn" style="position: fixed; bottom: 20px; right: 20px; z-index: 9999; padding: 10px 15px; border-radius: 8px; background-color: var(--primary); color: var(--theme); border: none; cursor: pointer; font-weight: bold; box-shadow: 0 4px 6px rgba(0,0,0,0.3);">
-  Edit Page
-</button>
-
 <script>
-  document.getElementById('magicEditBtn').addEventListener('click', function() {
-    if (document.designMode === "on") {
-      // Disable design mode and reset button style
-      document.designMode = "off";
-      this.innerText = "Edit Page";
-      this.style.backgroundColor = "var(--primary)";
-    } else {
-      // Enable design mode and change button style to indicate active state
-      document.designMode = "on";
-      this.innerText = "Disable Editing";
-      this.style.backgroundColor = "#e06c75"; // Highlight color for active state
+  (function() {
+    const switches = document.querySelector('.logo-switches');
+    const labels = { dark: 'Dark', light: 'Light', monokai: 'Monokai', dracula: 'Dracula', gruvbox: 'Gruvbox' };
+
+    if (switches && !document.getElementById('theme-dropdown')) {
+      const wrap = document.createElement('div');
+      wrap.className = 'theme-dropdown';
+      wrap.id = 'theme-dropdown';
+      wrap.innerHTML = `
+        <button type="button" class="theme-btn" id="theme-btn" aria-label="Select Theme">Dark</button>
+        <div class="theme-menu" id="theme-menu">
+          <button type="button" data-val="dark">Dark</button>
+          <button type="button" data-val="light">Light</button>
+          <button type="button" data-val="monokai">Monokai</button>
+          <button type="button" data-val="dracula">Dracula</button>
+          <button type="button" data-val="gruvbox">Gruvbox</button>
+        </div>
+      `;
+      switches.prepend(wrap);
+
+      const btn = document.getElementById('theme-btn');
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        wrap.classList.toggle('open');
+      });
+
+      wrap.querySelectorAll('.theme-menu button').forEach((item) => {
+        item.addEventListener('click', () => {
+          syncTheme(item.dataset.val);
+          wrap.classList.remove('open');
+        });
+      });
+
+      document.addEventListener('click', () => wrap.classList.remove('open'));
     }
-  });
+
+    function syncTheme(themeToApply) {
+      const theme = themeToApply || localStorage.getItem('pref-theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', theme);
+      if (theme === 'light') {
+        document.body.classList.remove('dark');
+      } else {
+        document.body.classList.add('dark');
+      }
+      localStorage.setItem('pref-theme', theme);
+
+      const btn = document.getElementById('theme-btn');
+      if (btn) btn.textContent = labels[theme] || theme;
+
+      document.querySelectorAll('.theme-menu button').forEach((b) => {
+        b.classList.toggle('active', b.dataset.val === theme);
+      });
+    }
+
+    syncTheme();
+    window.addEventListener('pageshow', () => syncTheme());
+    window.addEventListener('storage', (e) => {
+      if (e.key === 'pref-theme') syncTheme(e.newValue);
+    });
+
+  
+    // Private mode :/
+    document.addEventListener('keydown', (e) => {
+      if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'e') {
+        document.designMode = document.designMode === 'on' ? 'off' : 'on';
+      }
+    });
+  })();
 </script>

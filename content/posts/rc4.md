@@ -6,7 +6,6 @@ author: Pacx
 tags:
   - encryption
 ---
-## RC4 Şifrelemesi
 
 RC4, veriyi bloklar halinde değil, bayt bayt şifreleyen simetrik bir akış şifrelemesi (stream cipher) algoritmasıdır. Arka planda iki temel aşamadan oluşur: Anahtarın bellekte karıştırıldığı **KSA (Key-Scheduling Algorithm)** ve şifrelenecek verinin üzerine yazılacak rastgele baytların üretildiği **PRGA (Pseudo-Random Generation Algorithm)**. Simetrik yapısı sayesinde aynı fonksiyon hem şifreleme hem de deşifreleme için kullanılır.
 

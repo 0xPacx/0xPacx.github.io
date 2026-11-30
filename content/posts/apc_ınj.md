@@ -7,8 +7,6 @@ draft:
 author: Pacx
 ---
 
-# Apc Injection
-
 Günümüzde birtakım zararlılar yazma konusunda  payload'umuzu çalıştırmak için kullandığımız birçok teknik var. Bu yazıda, işletim sisteminin doğal işleyişini kendi lehimize kullandığımız, en temel ve etkili yöntemlerden biri olan **APC Injection** tekniğine odaklanacağız. İşin bellek ayırma  gibi her enjeksiyonda tekrarlanan standart kısımlarıyla vakit kaybetmeden doğrudan tekniğe odaklanacağız. 
 
 ## APC Nedir ? (Asynchronous Procedure Call)

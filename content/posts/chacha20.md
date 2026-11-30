@@ -7,8 +7,6 @@ tags:
   - encryption
 ---
 
-## ChaCha20 Şifrelemesi
-
 Bu metinde Chacha20 den bahsedeceğim.
 
 Dosya boyutu ve basitlik her şeydir. ChaCha20'yi tercih etmemizin tek sebebi var: **Küçük, hızlı ve ekstradan deşifre bloğu yazmanıza gerek bırakmıyor.**

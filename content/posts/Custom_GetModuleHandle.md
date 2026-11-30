@@ -6,7 +6,6 @@ date: 2026-10-25
 draft:
 author: Pacx
 ---
-## Giriş
 
 Windows API'lerinin arka planda tam olarak nasıl çalıştığını incelemek Zararlı yazarken bize çok sayıda yeni teknik ve taktik kazandırır. Bu yazıda, en sık kullanılan API'lerden biri olan `GetModuleHandle` fonksiyonunu, hiçbir Windows API'si çağırmadan sıfırdan nasıl implemente edebileceğimizi inceleyeceğiz. Tabiki bunu yapma sebeplerimizden en büyüğü sürekli kullanmış olduğumuz bu fonksiyonu IAT(Import Address Table) içerisinden gizlemek. 
 

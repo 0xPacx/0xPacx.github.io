@@ -6,7 +6,6 @@ author: Pacx
 tags:
   - encryption
 ---
-## ChaCha20 Encryption
 
 In this post, I will talk about ChaCha20. Frankly, I thought about how to introduce the topic, but I couldn't come up with a sensible introductory sentence. Therefore, I prefer to dive straight into the subject.
 

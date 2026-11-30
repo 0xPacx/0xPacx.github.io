@@ -5,9 +5,9 @@ title: "MalwareTech VM1 Challenge: On Virtualization..."
 date: 2026-11-25
 draft:
 author: Pacx
+weight: "1"
+pinned: "true"
 ---
-
-## MalwareTech VM1 Challenge: On Virtualization...
 
 Malware sometimes implements a small custom VM instead of standard `x86_64` instructions to make analysis more difficult. In this architecture, critical data isn't decrypted directly; instead, a bytecode array in memory is interpreted and processed step-by-step by the program's own dispatcher function.
 

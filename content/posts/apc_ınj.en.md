@@ -7,8 +7,6 @@ draft:
 author: Pacx
 ---
 
-# Apc Injection
-
 Today, there are many techniques we use to execute our payload when writing certain malware. In this post, we will focus on the APC Injection technique, which is one of the most fundamental and effective methods where we use the natural operation of the operating system to our advantage. Without wasting time on standard parts that are repeated in every injection, like memory allocation, we will focus directly on the technique.
 
 ## What is APC? (Asynchronous Procedure Call)

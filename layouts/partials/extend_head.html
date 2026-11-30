@@ -1,0 +1,13 @@
+{{ `<!--
+========================================================================
+  [!] RECON DETECTED: You pressed Ctrl+U. Respect.
+  [?] Curious what happens if you press Ctrl+Shift+E? Don't.
+      Seriously, DO NOT press Ctrl+Shift+E on this page.
+========================================================================
+-->` | safeHTML }}
+<script>
+  (function() {
+    const saved = localStorage.getItem('pref-theme') || 'dark';
+    document.documentElement.setAttribute('data-theme', saved);
+  })();
+</script>

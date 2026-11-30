@@ -6,7 +6,6 @@ date: 2026-10-25
 draft:
 author: Pacx
 ---
-## Introduction
 
 Analyzing exactly how Windows APIs work under the hood gives us many new techniques and tactics when writing malware. In this post, we will explore how to implement one of the most frequently used APIs, `GetModuleHandle`, from scratch without calling a single Windows API. Of course, one of the main reasons for doing this is to hide this heavily used function from the IAT (Import Address Table).
 

@@ -6,7 +6,6 @@ date: 2026-10-09
 draft:
 author: Pacx
 ---
-## Remote_Thread_Creation
 
 Bu yazımızda; meşru bir procesesi askıya alıp, bellek alanına shellcode enjekte ettikten sonra mevcut thread'in  RIP/EIP registerlarını manipüle ederek çalışan bir teknikten bahsedeceğim.
 

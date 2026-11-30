@@ -6,7 +6,7 @@ author: Pacx
 tags:
   - enumeration
 ---
-## Process Enumeration 
+
 ### Finding the Target's PID Value (NtQuerySystemInformation)
 
 During malware development ,we generally need a legitimate process that already exists on the system (such as notepad.exe, explorer.exe, or svchost.exe) to hide our payload in memory or to execute various techniques in a stable manner.

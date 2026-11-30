@@ -5,9 +5,9 @@ title: "MalwareTech VM1 Challenge: Sanallaştırma Üzerine..."
 date: 2026-11-25
 draft:
 author: Pacx
+weight: "1"
+pinned: "true"
 ---
-
-## MalwareTech VM1 Challenge: Sanallaştırma Üzerine... 
 
 Zararlı yazılımlar bazen analizi zorlaştırmak için standart `x86_64` komutları yerine kendi içlerinde küçük bir VM kurarlar. Bu yapıda kritik veriler doğrudan çözülmez; bellekteki `bytecode` dizisi, programın kendi `dispatcher` fonksiyonu tarafından yorumlanarak adım adım işlenir.
 

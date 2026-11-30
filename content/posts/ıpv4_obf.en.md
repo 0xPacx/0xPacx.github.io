@@ -6,7 +6,6 @@ author: Pacx
 tags:
   - obfuscation
 ---
-## IPv4/IPv6 Obfuscation
 
 In the world of cybersecurity, when we want to hide data, we generally have two fundamental paths ahead of us: we either encrypt the data directly (such as AES, RC4, or XOR) or we obfuscate it.
 

@@ -7,8 +7,6 @@ tags:
   - encryption
 ---
 
-## XOR Şifrelemesi
-
 Malware geliştirme dünyasında, yazdığınız zararlı yazılımın ömrünü belirleyen en kritik faktörlerden biri **payload'unuzu ne kadar iyi gizleyebildiğinizdir**. Eğer bir shellcode'u veya PE dosyasını belleğe açık (plain-text) bir şekilde gömerseniz, statik analiz araçları ve Antivirüs (AV) imzaları saniyeler içinde sizi yakalayacaktır.
 
 İşte tam bu noktada **Payload Encryption** devreye girer. Bu yazımızda, zararlı yazılım dünyasının en temel ama en çok modifiye edilen şifreleme mantıklarından birini, **XOR** algoritmasını inceleyeceğiz. İşi temelden alıp kompleks (Rolling/Position-Dependent) yapılara doğru evrilteceğiz.
