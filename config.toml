@@ -67,3 +67,5 @@ theme = 'PaperMod'
     weight = 2
     title = "0xPacx"
 
+[minify]
+  disableHTML = true
